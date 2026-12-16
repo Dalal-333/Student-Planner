@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff8e2">
+  <title>Student Planner | Bloom at your pace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="top-edge" id="topEdge"></div>
+
+  <header class="topbar" id="topbar">
+    <a href="#" class="brand" data-page="overview">
+      <span class="brand-flower">✿</span>
+      <span>Student<span class="brand-light">Planner</span></span>
+    </a>
+
+    <nav class="navigation">
+      <button class="nav-link active" data-page="overview">Overview</button>
+      <button class="nav-link" data-page="tasks">My Tasks</button>
+      <button class="nav-link" data-page="subjects">My Subjects</button>
+      <button class="nav-link" data-page="planner">Study Planner</button>
+      <button class="nav-link" data-page="focus">Focus Studio</button>
+      <button class="nav-link" data-page="pomodoro">Pomodoro</button>
+    </nav>
+
+    <button class="language-btn" id="languageBtn">ع</button>
+  </header>
+
+  <main class="main-content" id="main">
+
+    <div class="welcome-row">
+      <div>
+        <span class="eyebrow" id="dateText"></span>
+        <h1 id="pageTitle">Your little universe <span>✿</span></h1>
+        <p id="pageSubtitle">Grow at your own pace. Every little step matters.</p>
+      </div>
+      <div class="welcome-decoration">♡</div>
+    </div>
+
+    <!-- OVERVIEW -->
+    <section class="page active" id="page-overview">
+
+      <div class="hero-grid">
+
+        <article class="bloom-card">
+          <div class="bloom-heading">
+            <div>
+              <span class="eyebrow" id="gardenEyebrow">YOUR PERSONAL GARDEN</span>
+              <h2 id="bloomTitle">Your Bloom</h2>
+              <p id="bloomDesc">Every effort makes you blossom.</p>
+            </div>
+            <span class="tiny-flower">✿</span>
+          </div>
+
+          <div class="flower-stage" id="flowerStage" data-level="0">
+            <div class="flower-glow"></div>
+            <div class="flower-ground"></div>
+            <div class="flower">
+              <div class="flower-stem"></div>
+              <div class="leaf leaf-left"></div>
+              <div class="leaf leaf-right"></div>
+              <div class="flower-head">
+                <div class="sepal s1"></div>
+                <div class="sepal s2"></div>
+                <div class="sepal s3"></div>
+                <div class="petals outer-petals">
+                  <i class="petal op1"></i>
+                  <i class="petal op2"></i>
+                  <i class="petal op3"></i>
+                  <i class="petal op4"></i>
+                  <i class="petal op5"></i>
+                </div>
+                <div class="petals mid-petals">
+                  <i class="petal mp1"></i>
+                  <i class="petal mp2"></i>
+                  <i class="petal mp3"></i>
+                  <i class="petal mp4"></i>
+                </div>
+                <div class="petals inner-petals">
+                  <i class="petal ip1"></i>
+                  <i class="petal ip2"></i>
+                  <i class="petal ip3"></i>
+                </div>
+                <div class="flower-center"></div>
+              </div>
+            </div>
+            <span class="sparkle sparkle-one">✧</span>
+            <span class="sparkle sparkle-two">✦</span>
+            <span class="sparkle sparkle-three">✧</span>
+          </div>
+
+          <div class="bloom-status">
+            <div>
+              <span class="eyebrow" id="journeyEyebrow">YOUR BLOOMING JOURNEY</span>
+              <h3 id="bloomStage">A little bud</h3>
+            </div>
+            <strong id="progressPercent">0%</strong>
+          </div>
+
+          <div class="progress-track">
+            <span id="progressBar"></span>
+          </div>
+
+          <p class="bloom-quote" id="bloomMessage">Your first little step is waiting.</p>
+          <div class="bloom-footer">
+            <span id="completedFooterText">✿ <b id="completedCount">0 / 0</b> tasks completed</span>
+            <span id="keepGrowingText">♡ Keep growing</span>
+          </div>
+        </article>
+
+        <div class="right-hero">
+          <article class="quote-card">
+            <span class="eyebrow" id="reminderEyebrow">A LITTLE REMINDER</span>
+            <span class="quote-mark">“</span>
+            <h2 id="quoteHeading">Be patient with yourself. Nothing blooms all year.</h2>
+            <p id="quoteSubtext">Your journey is yours. Make it beautiful.</p>
+            <span class="quote-flower">✿</span>
+          </article>
+
+          <article class="suggestion-card">
+            <span class="eyebrow" id="nextStepEyebrow">YOUR NEXT LITTLE STEP</span>
+            <h3 id="suggestionHeading">Today's gentle suggestion</h3>
+            <div id="coachSuggestion" class="suggestion-content">
+              <span class="suggestion-icon">☼</span>
+              <div><b>Add your first task</b><small>Your journey begins with one small step.</small></div>
+            </div>
+            <button class="soft-button" id="exploreTasksBtn" data-page="tasks">Explore my tasks ↗</button>
+          </article>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <article class="stat-card pink-stat">
+          <span class="stat-icon">♡</span>
+          <small id="statSubjectsLabel">MY SUBJECTS</small>
+          <strong id="subjectCount">0</strong>
+          <span id="statSubjectsSub">Growing knowledge</span>
+        </article>
+        <article class="stat-card blue-stat">
+          <span class="stat-icon">✎</span>
+          <small id="statPendingLabel">PENDING TASKS</small>
+          <strong id="pendingCount">0</strong>
+          <span id="statPendingSub">Little steps ahead</span>
+        </article>
+        <article class="stat-card yellow-stat">
+          <span class="stat-icon">✿</span>
+          <small id="statExamsLabel">UPCOMING EXAMS</small>
+          <strong id="examCount">0</strong>
+          <span id="statExamsSub">Stay prepared</span>
+        </article>
+        <article class="stat-card green-stat">
+          <span class="stat-icon">◷</span>
+          <small id="statHoursLabel">STUDY HOURS</small>
+          <strong id="studyHours">0</strong>
+          <span id="statHoursSub">Planned this week</span>
+        </article>
+      </div>
+
+      <div class="overview-bottom">
+        <article class="panel">
+          <div class="panel-heading">
+            <div><span class="eyebrow" id="dontForgetEyebrow">DON'T FORGET</span><h2 id="upcomingExamsHeading">Upcoming exams</h2></div>
+            <button class="text-button view-all-btn" data-page="planner">View all ↗</button>
+          </div>
+          <div id="overviewExams" class="list-content"></div>
+        </article>
+        <article class="panel">
+          <div class="panel-heading">
+            <div><span class="eyebrow" id="littleWinsEyebrow">LITTLE WINS</span><h2 id="subjectGrowthHeading">Subject growth</h2></div>
+            <button class="text-button view-all-btn" data-page="subjects">View all ↗</button>
+          </div>
+          <div id="subjectGrowth" class="list-content"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TASKS -->
+    <section class="page" id="page-tasks">
+      <div class="section-toolbar">
+        <div class="search-box"><span>⌕</span><input id="taskSearch" placeholder="Search your tasks..."></div>
+        <button class="primary-button" id="addTaskBtn">＋ Add a task</button>
+      </div>
+      <div class="filter-row">
+        <button class="filter-btn active" data-filter="all">All tasks</button>
+        <button class="filter-btn" data-filter="pending">Pending</button>
+        <button class="filter-btn" data-filter="done">Completed</button>
+        <button class="filter-btn" data-filter="high">High priority</button>
+      </div>
+      <div id="taskList" class="task-list"></div>
+    </section>
+
+    <!-- SUBJECTS -->
+    <section class="page" id="page-subjects">
+      <div class="section-toolbar">
+        <p class="section-note" id="subjectsNote">A little time for every subject makes a big difference.</p>
+        <button class="primary-button" id="addSubjectBtn">＋ Add a subject</button>
+      </div>
+      <div id="subjectGrid" class="subject-grid"></div>
+    </section>
+
+    <!-- PLANNER -->
+    <section class="page" id="page-planner">
+      <div class="section-toolbar">
+        <p class="section-note" id="plannerNote">Plan gently. Study beautifully.</p>
+        <button class="primary-button" id="addSessionBtn">＋ Plan a session</button>
+      </div>
+
+      <article class="panel calendar-panel">
+        <div class="panel-heading">
+          <div><span class="eyebrow" id="weeklyRhythmEyebrow">YOUR WEEKLY RHYTHM</span><h2 id="studyScheduleHeading">Study schedule</h2></div>
+          <span id="weekLabel" class="week-label"></span>
+        </div>
+        <div id="weekDays" class="week-days"></div>
+        <div id="daySessions" class="list-content"></div>
+      </article>
+
+      <div class="panel exam-panel">
+        <div class="panel-heading">
+          <div><span class="eyebrow" id="markDatesEyebrow">MARK YOUR DATES</span><h2 id="examCountdownHeading">Exam countdown</h2></div>
+          <button class="soft-button" id="addExamBtn">＋ Add exam</button>
+        </div>
+        <div id="examList" class="list-content"></div>
+      </div>
+    </section>
+
+    <!-- FOCUS STUDIO -->
+    <section class="page" id="page-focus">
+      <div class="focus-intro">
+        <span class="eyebrow" id="quietCornerEyebrow">YOUR QUIET CORNER</span>
+        <h2 id="focusStudioHeading">Focus Studio <span>☁</span></h2>
+        <p id="focusStudioSub">Find your rhythm. Let the world slow down.</p>
+      </div>
+
+      <div class="focus-grid">
+        <article class="panel focus-setup">
+          <span class="eyebrow" id="smartSuggestionEyebrow">SMART STUDY SUGGESTION</span>
+          <h2 id="findFocusHeading">Let's find your focus.</h2>
+          <label id="chooseSubjectLabel">Choose your subject</label>
+          <select id="focusSubject"></select>
+          <label id="difficultyLabel">How difficult is it?</label>
+          <div class="difficulty-options">
+            <button data-difficulty="easy">Easy</button>
+            <button class="selected" data-difficulty="medium">Medium</button>
+            <button data-difficulty="hard">Hard</button>
+          </div>
+          <div class="smart-result">
+            <span id="suggestedSessionLabel">✧ YOUR SUGGESTED SESSION</span>
+            <strong id="smartDuration">40 min</strong>
+            <small id="smartReason">A balanced session for steady progress.</small>
+          </div>
+          <button class="primary-button full-button" id="startSmartFocus">Start deep focus ↗</button>
+        </article>
+
+        <article class="focus-visual">
+          <div class="focus-orbit orbit-one"></div>
+          <div class="focus-orbit orbit-two"></div>
+          <div class="focus-circle">
+            <span id="focusEnergyLabel">FOCUS ENERGY</span>
+            <strong id="focusEnergy">100%</strong>
+            <small id="oneThingText">One thing at a time.</small>
+          </div>
+          <span class="focus-star">✧</span>
+        </article>
+      </div>
+
+      <article class="panel pulse-panel">
+        <div class="panel-heading">
+          <div><span class="eyebrow" id="mentalRhythmEyebrow">YOUR MENTAL RHYTHM</span><h2 id="pulseHeading">Focus & Recovery Pulse</h2></div>
+          <span class="live-label" id="liveLabel"><i></i> LIVE</span>
+        </div>
+        <div class="pulse-chart">
+          <div class="pulse-line">
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <div class="pulse-labels">
+            <span id="pulseStart">Start</span>
+            <span id="pulseFocus1">Focus</span>
+            <span id="pulsePeak">Peak</span>
+            <span id="pulseRecovery">Recovery</span>
+            <span id="pulseFocus2">Focus</span>
+          </div>
+        </div>
+        <p class="section-note" id="pulseNote">A gentle visual guide to your focus and rest cycles.</p>
+      </article>
+
+      <article class="panel rain-panel">
+        <div class="rain-icon">☂</div>
+        <div>
+          <span class="eyebrow" id="ambientSoundsEyebrow">AMBIENT SOUNDS</span>
+          <h3 id="rainTitle">Rain on the window</h3>
+          <p id="rainDesc">Natural rain sounds, no music. Just a little peace.</p>
+        </div>
+        <button class="soft-button" id="rainBtn">▶ Play rain</button>
+        <div class="volume-control"><label for="rainVolume" id="volumeLabel">Volume</label><input id="rainVolume" type="range" min="0" max="100" value="35"></div>
+      </article>
+      <button class="exit-focus" id="exitFocus">Exit deep focus</button>
+    </section>
+
+    <!-- POMODORO -->
+    <section class="page" id="page-pomodoro">
+      <div class="focus-intro">
+        <span class="eyebrow" id="pomoEyebrow">A LITTLE STRUCTURE, A LOT OF PROGRESS</span>
+        <h2 id="pomoHeading">Pomodoro Room <span>♡</span></h2>
+        <p id="pomoSub">Focus for a while. Rest without guilt.</p>
+      </div>
+      <article class="panel pomodoro-panel">
+        <div class="pomo-tabs">
+          <button class="active" data-pomo="25">Focus · 25 min</button>
+          <button data-pomo="50">Deep focus · 50 min</button>
+          <button data-pomo="5">Short break · 5 min</button>
+        </div>
+        <div class="pomo-clock">
+          <svg viewBox="0 0 240 240">
+            <circle class="clock-bg" cx="120" cy="120" r="105"/>
+            <circle class="clock-progress" id="clockProgress" cx="120" cy="120" r="105"/>
+          </svg>
+          <div class="clock-text">
+            <span id="pomoMode">TIME TO FOCUS</span>
+            <strong id="pomoTime">25:00</strong>
+            <small id="pomoStatus">Your next little win starts now.</small>
+          </div>
+        </div>
+        <div class="pomo-controls">
+          <button class="primary-button" id="pomoStart">Start session</button>
+          <button class="soft-button" id="pomoReset">Reset</button>
+        </div>
+        <div class="pomo-counter"><span id="pomoCounterLabel">✿ Completed sessions:</span> <b id="pomoCount">0</b></div>
+      </article>
+    </section>
+
+    <footer class="site-footer" id="siteFooter">Made with ♡ · Bloom at your own pace.</footer>
+  </main>
+
+  <!-- MODAL -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <button class="modal-close" id="modalClose">×</button>
+      <span class="eyebrow" id="modalKicker">A NEW LITTLE STEP</span>
+      <h2 id="modalTitle">Add something lovely</h2>
+      <form id="entryForm">
+        <div id="formFields"></div>
+        <div class="modal-actions">
+          <button type="button" class="soft-button" id="cancelModal">Cancel</button>
+          <button type="submit" class="primary-button" id="saveModalBtn">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
